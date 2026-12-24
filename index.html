@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18"><title>PONG ARENA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">P</span><span>PONG<span class="muted">/</span>ARENA</span></a><div class="top-right"><span class="status-dot"></span><span id="connectionLabel">OFFLINE BEREIT</span></div></header>
+<main>
+<section class="hero"><div class="eyebrow">ARCADE · MULTIPLAYER · SKILL</div><h1>PLAY THE<br><span>CLASSIC.</span></h1><p class="intro">Einfach zu lernen. Schwer zu meistern. Fordere Bots heraus oder spiele online gegen andere.</p></section>
+<section class="layout">
+<aside class="panel controls">
+<div class="panel-head"><span>SPIELMODUS</span><span class="tiny">01 / SETUP</span></div>
+<div class="mode-tabs"><button class="tab active" data-mode="bot">VS. BOT</button><button class="tab" data-mode="online">ONLINE</button></div>
+<div id="botOptions">
+<label for="difficulty">BOT-SCHWIERIGKEIT</label><select id="difficulty"><option value="easy">Einfach</option><option value="normal" selected>Normal</option><option value="hard">Schwer</option><option value="expert">Experte</option></select>
+</div>
+<div id="onlineOptions" class="hidden">
+<label for="serverUrl">SERVER-ADRESSE</label><input id="serverUrl" placeholder="wss://dein-server.onrender.com">
+<label for="roomCode">RAUM-CODE <span class="optional">OPTIONAL</span></label><input id="roomCode" maxlength="12" placeholder="z. B. PONG42">
+<p class="hint">Teile denselben Raum-Code mit deinem Gegner. Ohne Code wirst du automatisch zugeordnet.</p>
+</div>
+<div class="divider"></div>
+<label for="targetScore">PUNKTE ZUM SIEG</label><select id="targetScore"><option>5</option><option selected>7</option><option>11</option><option>15</option></select>
+<button id="startBtn" class="primary">SPIEL STARTEN <span>↗</span></button>
+<button id="resetBtn" class="secondary">ZURÜCKSETZEN</button>
+<div class="key-help"><span>STEUERUNG</span><p><kbd>W</kbd> <kbd>S</kbd> oder <kbd>↑</kbd> <kbd>↓</kbd><br>Touch: Finger auf dem Spielfeld bewegen</p></div>
+</aside>
+<section class="game-column">
+<div class="game-top"><div><span class="tiny">MATCH</span><strong id="matchName">TRAINING SESSION</strong></div><div class="game-state" id="gameState">BEREIT</div></div>
+<div class="court-wrap"><canvas id="game" width="900" height="540" aria-label="Pong Spielfeld"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><div class="overlay-icon">✦</div><h2>READY?</h2><p>Starte ein Match und zeig, was du drauf hast.</p><button id="overlayStart" class="primary">LOS GEHT'S ↗</button></div></div></div>
+<div class="score-row"><div class="score"><span>DU</span><strong id="playerScore">00</strong></div><div class="score-divider">:</div><div class="score right"><span id="opponentLabel">BOT</span><strong id="opponentScore">00</strong></div></div>
+<div class="game-foot"><span id="gameMessage">Warte auf dein nächstes Match.</span><span>FIRST TO <b id="targetLabel">7</b></span></div>
+</section>
+</section>
+<section class="features"><div><span class="feature-num">01</span><h3>OFFLINE PLAY</h3><p>Trainiere jederzeit gegen vier Bot-Level – ganz ohne Verbindung.</p></div><div><span class="feature-num">02</span><h3>ONLINE MATCHES</h3><p>Spiele in Echtzeit mit Freunden über einen gemeinsamen Raum-Code.</p></div><div><span class="feature-num">03</span><h3>LEAN & FAST</h3><p>Reduziertes Interface, schnelle Runden und volle Konzentration aufs Spiel.</p></div></section>
+<footer><span>© 2026 PONG/ARENA</span><span>BUILT FOR THE NEXT RALLY.</span></footer>
+</main><script src="app.js"></script>
+</body></html>

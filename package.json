@@ -1,0 +1,10 @@
+{
+  "name": "pong-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Clean Pong arcade with offline bots and online rooms",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" },
+  "engines": { "node": ">=18" }
+}
